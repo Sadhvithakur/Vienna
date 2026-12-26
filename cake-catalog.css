@@ -1,0 +1,1628 @@
+:root {
+    --cake-ink: #241711;
+    --cake-cream: #fbf8f2;
+    --cake-paper: #f3eee5;
+    --cake-caramel: #b77945;
+    --cake-line: rgba(36, 23, 17, .14);
+}
+
+.cake-page {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--cake-cream);
+    color: var(--cake-ink);
+}
+
+.cake-page [hidden] {
+    display: none !important;
+}
+
+.cake-page .vienna-header,
+.cake-page .vienna-header.is-fixed {
+    position: sticky;
+    top: 0;
+    left: auto;
+    z-index: 1000;
+    width: 100%;
+    height: 84px;
+    padding: 0 clamp(20px, 5vw, 72px);
+    color: var(--cake-ink);
+    background: rgba(251, 248, 242, .97);
+    border-bottom: 1px solid var(--cake-line);
+    box-shadow: 0 6px 24px rgba(36, 23, 17, .04);
+    backdrop-filter: blur(14px);
+    animation: none;
+}
+
+.cake-page .vienna-brand-mark,
+.cake-page .vienna-header.is-fixed .vienna-brand-mark {
+    width: 66px;
+    filter: none;
+}
+
+.cake-page .vienna-nav {
+    align-items: center;
+    gap: clamp(18px, 2.4vw, 34px);
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.cake-page .vienna-nav a {
+    position: relative;
+    padding: 12px 0;
+    color: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    transition: color .2s ease;
+}
+
+.cake-page .vienna-nav a:hover,
+.cake-page .vienna-nav a:focus-visible,
+.cake-page .vienna-nav a[aria-current="page"] {
+    color: var(--cake-caramel);
+}
+
+.cake-page .vienna-nav a[aria-current="page"]::after {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    left: 0;
+    height: 2px;
+    background: currentColor;
+    content: "";
+}
+
+.cake-cart-trigger {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-left: 12px;
+    padding: 0 10px 0 13px;
+    border: 1px solid rgba(36, 23, 17, 0.22);
+    border-radius: 999px;
+    background: rgba(251, 248, 242, 0.82);
+    color: var(--cake-ink);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.cake-cart-trigger:hover {
+    transform: translateY(-1px);
+    border-color: rgba(36, 23, 17, 0.48);
+    background: #fbf8f2;
+}
+
+.cake-cart-trigger:focus-visible,
+.cake-page .vienna-nav a:focus-visible,
+.cake-size-trigger:focus-visible,
+.custom-cake-link:focus-visible,
+.cake-hero-link:focus-visible,
+.cake-modal button:focus-visible {
+    outline: 3px solid #bd7d4d;
+    outline-offset: 3px;
+}
+
+.cake-cart-count {
+    display: inline-grid;
+    min-width: 20px;
+    height: 20px;
+    place-items: center;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--cake-ink);
+    color: var(--cake-cream);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.cake-catalog-view {
+    position: relative;
+    z-index: 1;
+}
+
+.cake-catalog-hero {
+    display: flex;
+    min-height: 410px;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 36px;
+    padding: clamp(54px, 8vw, 100px) clamp(24px, 8vw, 118px) 48px;
+    background:
+        radial-gradient(ellipse at 86% 20%, rgba(183, 121, 69, .2), transparent 36%),
+        linear-gradient(118deg, #241711 0%, #38251b 72%, #493124 100%);
+    color: var(--cake-cream);
+}
+
+.cake-catalog-hero-copy {
+    max-width: 760px;
+}
+
+.cake-kicker {
+    margin: 0 0 16px;
+    color: var(--cake-caramel);
+    font-family: "Manrope", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.cake-catalog-hero .cake-kicker {
+    color: #d6ad85;
+}
+
+.cake-catalog-hero h1,
+.cake-section-heading h2,
+.custom-cake-prompt h2,
+.cake-modal h2 {
+    margin: 0;
+    font-family: "Instrument Serif", "Playfair Display", serif;
+    font-weight: 400;
+    letter-spacing: -.035em;
+}
+
+.cake-catalog-hero h1 {
+    font-size: clamp(50px, 7vw, 90px);
+    line-height: .92;
+}
+
+.cake-catalog-hero h1 em,
+.cake-section-heading h2 em,
+.custom-cake-prompt h2 em,
+.cake-modal h2 em {
+    color: #d6ad85;
+    font-weight: 400;
+}
+
+.cake-catalog-hero-copy > p:not(.cake-kicker) {
+    max-width: 480px;
+    margin: 22px 0 24px;
+    color: rgba(251, 248, 242, .77);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.cake-hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid rgba(251, 248, 242, .55);
+    color: var(--cake-cream);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cake-hero-link span {
+    transition: transform .2s ease;
+}
+
+.cake-hero-link:hover span {
+    transform: translateY(3px);
+}
+
+.cake-pickup-note {
+    flex: 0 0 auto;
+    margin: 0 0 5px;
+    color: rgba(251, 248, 242, .74);
+    font-size: 12px;
+    letter-spacing: .04em;
+}
+
+.cake-pickup-note span {
+    margin-right: 7px;
+    color: #d6ad85;
+}
+
+.cake-selection {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: clamp(58px, 7vw, 94px) clamp(22px, 6vw, 84px) clamp(60px, 8vw, 108px);
+}
+
+.cake-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    margin-bottom: 34px;
+}
+
+.cake-section-heading .cake-kicker {
+    margin-bottom: 10px;
+}
+
+.cake-section-heading h2,
+.custom-cake-prompt h2 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: .98;
+}
+
+.cake-section-heading h2 em,
+.custom-cake-prompt h2 em {
+    color: var(--cake-caramel);
+}
+
+.cake-section-heading > p {
+    max-width: 310px;
+    margin: 0 0 3px;
+    color: #6f6259;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.cake-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 2.2vw, 30px);
+}
+
+.cake-product-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(36, 23, 17, .08);
+    border-radius: 18px;
+    background: #fffdfa;
+    box-shadow: 0 12px 34px rgba(36, 23, 17, .055);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.cake-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 42px rgba(36, 23, 17, .1);
+}
+
+.cake-card-image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1.18;
+    background: #e5d7c6;
+}
+
+.cake-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.cake-product-card:hover .cake-card-image img {
+    transform: scale(1.035);
+}
+
+.cake-size-trigger {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 15px 0 10px;
+    border: 1px solid rgba(255, 253, 250, .88);
+    border-radius: 999px;
+    background: var(--cake-cream);
+    color: var(--cake-ink);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 16px rgba(36, 23, 17, .14);
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.cake-size-trigger:hover {
+    transform: translateY(-2px);
+    background: var(--cake-ink);
+    color: var(--cake-cream);
+}
+
+.cake-size-trigger span:first-child {
+    display: inline-grid;
+    width: 25px;
+    height: 25px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--cake-ink);
+    color: var(--cake-cream);
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.cake-size-trigger:hover span:first-child {
+    background: var(--cake-cream);
+    color: var(--cake-ink);
+}
+
+.cake-card-body {
+    padding: 18px 20px 20px;
+}
+
+.cake-card-body .cake-kicker {
+    margin-bottom: 7px;
+    font-size: 9px;
+}
+
+.cake-card-title-row {
+    display: flex;
+    min-height: 56px;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.cake-card-title-row h3 {
+    margin: 0;
+    color: var(--cake-ink);
+    font-family: "Instrument Serif", "Playfair Display", serif;
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.cake-from-price {
+    flex: 0 0 auto;
+    margin: 3px 0 0;
+    color: #6f6259;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.cake-card-description {
+    min-height: 40px;
+    margin: 7px 0 0;
+    color: #6f6259;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.custom-cake-prompt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    margin: 0 clamp(22px, 6vw, 84px) clamp(64px, 8vw, 110px);
+    padding: clamp(28px, 4vw, 50px) clamp(24px, 5vw, 66px);
+    border-radius: 18px;
+    background: var(--cake-paper);
+}
+
+.custom-cake-prompt > div {
+    max-width: 620px;
+}
+
+.custom-cake-prompt .cake-kicker {
+    margin-bottom: 11px;
+}
+
+.custom-cake-prompt h2 {
+    font-size: clamp(34px, 4.2vw, 52px);
+}
+
+.custom-cake-prompt > div > p:last-child {
+    max-width: 530px;
+    margin: 14px 0 0;
+    color: #6f6259;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.custom-cake-link {
+    display: inline-flex;
+    min-height: 48px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 0 20px;
+    border: 1px solid var(--cake-ink);
+    border-radius: 999px;
+    background: var(--cake-ink);
+    color: var(--cake-cream);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+}
+
+.custom-cake-link:hover {
+    background: transparent;
+    color: var(--cake-ink);
+}
+
+.cake-noscript {
+    padding: 20px;
+    color: #6f6259;
+}
+
+.cake-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(460px, calc(100vw - 28px));
+    max-width: none;
+    max-height: min(84vh, 720px);
+    padding: 0;
+    overflow: auto;
+    border: 1px solid rgba(36, 23, 17, .12);
+    border-radius: 20px;
+    background: var(--cake-cream);
+    color: var(--cake-ink);
+    box-shadow: 0 24px 80px rgba(20, 12, 8, .25);
+}
+
+.cake-modal::backdrop {
+    background: rgba(25, 16, 11, .58);
+    backdrop-filter: blur(3px);
+}
+
+.cake-modal-content {
+    position: relative;
+    padding: 32px;
+}
+
+.cake-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid var(--cake-line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--cake-ink);
+    font: inherit;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.cake-modal .cake-kicker {
+    margin-bottom: 9px;
+}
+
+.cake-modal h2 {
+    max-width: calc(100% - 34px);
+    font-size: 40px;
+    line-height: 1;
+}
+
+.cake-size-dialog h2 em {
+    color: var(--cake-caramel);
+}
+
+.cake-modal-hint {
+    margin: 12px 0 21px;
+    color: #6f6259;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.cake-size-options {
+    display: grid;
+    gap: 10px;
+}
+
+.cake-size-option {
+    display: flex;
+    min-height: 60px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 15px;
+    border: 1px solid var(--cake-line);
+    border-radius: 12px;
+    background: #fffdfa;
+    color: var(--cake-ink);
+    font: inherit;
+    cursor: pointer;
+    transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.cake-size-option:hover {
+    transform: translateY(-1px);
+    border-color: var(--cake-caramel);
+    background: #f6eee3;
+}
+
+.cake-size-option span:first-child {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cake-size-option strong {
+    margin-left: auto;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.cake-size-option span:last-child {
+    color: var(--cake-caramel);
+    font-size: 18px;
+}
+
+.cake-cart-dialog {
+    width: min(520px, calc(100vw - 28px));
+}
+
+.cake-cart-items {
+    display: grid;
+    gap: 0;
+    max-height: 45vh;
+    margin-top: 21px;
+    overflow: auto;
+}
+
+.cake-cart-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--cake-line);
+}
+
+.cake-cart-line-name {
+    margin: 0;
+    font-family: "Instrument Serif", "Playfair Display", serif;
+    font-size: 21px;
+    line-height: 1.1;
+}
+
+.cake-cart-line-size {
+    margin: 5px 0 0;
+    color: #6f6259;
+    font-size: 11px;
+}
+
+.cake-cart-line-price {
+    align-self: center;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.cake-cart-line-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cake-cart-quantity {
+    min-width: 25px;
+    text-align: center;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.cake-cart-line-controls button {
+    display: inline-grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 1px solid var(--cake-line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--cake-ink);
+    font: inherit;
+    cursor: pointer;
+}
+
+.cake-cart-line-controls button:hover {
+    border-color: var(--cake-caramel);
+    color: var(--cake-caramel);
+}
+
+.cake-cart-line-controls .cake-cart-remove {
+    width: auto;
+    padding: 0 9px;
+    border-radius: 999px;
+    font-size: 10px;
+}
+
+.cake-cart-empty {
+    margin: 20px 0 14px;
+    color: #6f6259;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.cake-cart-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 17px;
+    border-top: 1px solid var(--cake-line);
+    font-size: 13px;
+}
+
+.cake-cart-total strong {
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+}
+
+.cake-cart-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 19px;
+}
+
+.cake-cart-clear,
+.cake-cart-done {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--cake-ink);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--cake-ink);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cake-cart-done {
+    margin-left: auto;
+    background: var(--cake-ink);
+    color: var(--cake-cream);
+}
+
+.cake-cart-done:hover {
+    background: transparent;
+    color: var(--cake-ink);
+}
+
+.cake-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1200;
+    max-width: min(380px, calc(100vw - 40px));
+    padding: 13px 17px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 12px;
+    background: var(--cake-ink);
+    color: var(--cake-cream);
+    font-size: 12px;
+    line-height: 1.5;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+.cake-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cake-order-view {
+    position: relative;
+    z-index: 1;
+}
+
+.cake-order-view .wrap {
+    width: 100%;
+    max-width: 1480px;
+    padding-right: clamp(20px, 4vw, 64px);
+    padding-left: clamp(20px, 4vw, 64px);
+}
+
+.cake-page .cake-order-section {
+    min-height: calc(100vh - 84px);
+    padding-top: 2rem;
+}
+
+.cake-order-view .cake-hero {
+    margin-top: 0;
+}
+
+.cake-order-view .custom-cake-hero {
+    position: relative;
+    margin: 0 0 clamp(18px, 2vw, 26px);
+    padding-top: 44px;
+    text-align: left;
+}
+
+.custom-cake-hero .custom-order-back {
+    position: absolute;
+    top: 0;
+    left: 24px;
+    margin: 0;
+}
+
+.custom-cake-hero-grid {
+    display: grid;
+    max-width: 1260px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    align-items: center;
+    gap: clamp(24px, 2.5vw, 36px);
+    margin: 0 auto;
+}
+
+.custom-cake-hero-main .cake-kicker {
+    margin-bottom: 10px;
+}
+
+.custom-cake-hero-main h1 {
+    max-width: 520px;
+    margin: 0;
+    font-size: clamp(40px, 3.8vw, 54px);
+    line-height: .98;
+}
+
+.custom-cake-hero-details {
+    padding: 14px 0 14px clamp(20px, 2vw, 28px);
+    border-left: 1px solid rgba(169, 103, 61, .24);
+}
+
+.custom-cake-hero-details > p {
+    margin: 0;
+    color: #7a6050;
+    font-size: clamp(15px, 1.35vw, 18px);
+    line-height: 1.5;
+}
+
+.cake-order-view .custom-cake-hero .hero-pills {
+    justify-content: flex-start;
+    gap: 8px;
+    margin: 14px 0 0;
+}
+
+.cake-order-view .custom-cake-hero .pill {
+    gap: 6px;
+    padding: 8px 11px;
+    font-size: 11px;
+}
+
+.cake-order-view .cake-kicker {
+    margin-bottom: 12px;
+}
+
+.custom-order-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 0;
+    border: 0;
+    border-radius: 4px;
+    color: #76543d;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color .2s ease, text-decoration-color .2s ease;
+}
+
+.custom-order-back:hover {
+    color: var(--cake-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.custom-order-back:focus-visible {
+    outline: 2px solid var(--cake-caramel);
+    outline-offset: 4px;
+}
+
+.custom-cake-order {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 8px 0 24px;
+}
+
+.custom-order-progress {
+    margin: 0 0 22px;
+    padding: 16px 20px 14px;
+    border: 1px solid rgba(36, 23, 17, .1);
+    border-radius: 16px;
+    background: rgba(255, 253, 250, .88);
+    box-shadow: 0 8px 24px rgba(36, 23, 17, .04);
+}
+
+.custom-progress-meter {
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(183, 121, 69, .16);
+}
+
+.custom-progress-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #b77945, #d6ad85);
+    transition: width .3s ease;
+}
+
+.custom-progress-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.custom-progress-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #7a6a5e;
+    font-size: 11px;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.custom-progress-number {
+    display: inline-grid;
+    width: 25px;
+    height: 25px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgba(36, 23, 17, .2);
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.custom-progress-list a.is-active,
+.custom-progress-list a.is-complete {
+    color: var(--cake-ink);
+    font-weight: 700;
+}
+
+.custom-progress-list a.is-active .custom-progress-number,
+.custom-progress-list a.is-complete .custom-progress-number {
+    border-color: var(--cake-ink);
+    background: var(--cake-ink);
+    color: var(--cake-cream);
+}
+
+.custom-order-form {
+    display: grid;
+    gap: 18px;
+}
+
+.custom-order-section {
+    position: relative;
+    scroll-margin-top: 24px;
+    padding: clamp(24px, 4vw, 38px);
+    border: 1px solid rgba(149, 100, 61, .18);
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fffdfa 0%, #fbf3e9 100%);
+    box-shadow: 0 14px 36px rgba(76, 48, 29, .075);
+}
+
+.custom-order-section::before {
+    position: absolute;
+    top: 0;
+    left: clamp(24px, 4vw, 38px);
+    width: 76px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, #a9673d, #d6ad85);
+    content: "";
+}
+
+.custom-order-section-heading {
+    margin: 0 0 22px;
+}
+
+.custom-order-section-heading .cake-kicker {
+    margin-bottom: 8px;
+}
+
+.custom-order-section-heading h2 {
+    margin: 0;
+    color: var(--cake-ink);
+    font-family: "Instrument Serif", "Playfair Display", serif;
+    font-size: clamp(29px, 4vw, 40px);
+    font-weight: 400;
+    letter-spacing: -.025em;
+    line-height: 1;
+}
+
+.custom-order-section-heading h2 em {
+    color: var(--cake-caramel);
+    font-weight: 400;
+}
+
+.custom-order-section-heading > p:last-child {
+    margin: 10px 0 0;
+    color: #75665b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.custom-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+}
+
+.custom-cake-order .field {
+    min-width: 0;
+    margin: 0 0 17px;
+    gap: 7px;
+}
+
+.custom-cake-order .field label {
+    color: #9a704e;
+    font-size: 10px;
+    letter-spacing: .14em;
+}
+
+.custom-cake-order .field input,
+.custom-cake-order .field textarea {
+    min-height: 50px;
+    padding: 12px 15px;
+    border: 1px solid rgba(36, 23, 17, .13);
+    border-radius: 12px;
+    background: #fffdfa;
+    color: var(--cake-ink);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.custom-cake-order .field textarea {
+    min-height: 112px;
+    resize: vertical;
+}
+
+.custom-cake-order .field input:focus,
+.custom-cake-order .field textarea:focus,
+.custom-select-trigger:focus-visible,
+.custom-choice:focus-visible,
+.custom-chip:focus-visible,
+.custom-order-submit:focus-visible {
+    outline: 3px solid rgba(183, 121, 69, .35);
+    outline-offset: 2px;
+    border-color: var(--cake-caramel);
+}
+
+.custom-cake-order .field input::placeholder,
+.custom-cake-order .field textarea::placeholder {
+    color: #aa9b8e;
+}
+
+.custom-cake-order input[type="date"] {
+    cursor: pointer;
+}
+
+.custom-cake-order input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: .7;
+}
+
+.custom-select-wrap {
+    position: relative;
+}
+
+.custom-select-trigger {
+    display: flex;
+    width: 100%;
+    min-height: 50px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 15px;
+    border: 1px solid rgba(36, 23, 17, .13);
+    border-radius: 12px;
+    background: #fffdfa;
+    color: var(--cake-ink);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.custom-select-trigger:hover,
+.custom-select-wrap.is-open .custom-select-trigger {
+    border-color: rgba(183, 121, 69, .65);
+    background: #fff;
+    box-shadow: 0 5px 16px rgba(36, 23, 17, .06);
+}
+
+.custom-select-chevron {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    flex: 0 0 auto;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform .2s ease;
+}
+
+.custom-select-wrap.is-open .custom-select-chevron {
+    transform: rotate(225deg) translate(-2px, -1px);
+}
+
+.custom-select-options {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    z-index: 20;
+    display: grid;
+    gap: 4px;
+    max-height: 270px;
+    padding: 8px;
+    overflow-y: auto;
+    border: 1px solid rgba(36, 23, 17, .1);
+    border-radius: 14px;
+    background: #fffdfa;
+    box-shadow: 0 18px 38px rgba(36, 23, 17, .16);
+    transform-origin: top;
+    animation: cake-menu-in .16s ease-out;
+}
+
+.custom-select-options[hidden] {
+    display: none;
+}
+
+.custom-select-option {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--cake-ink);
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+}
+
+.custom-select-option:hover,
+.custom-select-option:focus-visible,
+.custom-select-option[aria-selected="true"] {
+    outline: none;
+    background: #f3e8da;
+    color: #7b4f2e;
+}
+
+.custom-select-option[aria-selected="true"]::after {
+    color: var(--cake-caramel);
+    content: "✓";
+    font-weight: 700;
+}
+
+@keyframes cake-menu-in {
+    from { opacity: 0; transform: translateY(-4px) scaleY(.98); }
+    to { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+.custom-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 12px;
+}
+
+.custom-choice {
+    min-width: 0;
+    min-height: 112px;
+    padding: 14px 10px;
+    border: 1px solid rgba(149, 100, 61, .18);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #fffefa 0%, #f8efe4 100%);
+    color: var(--cake-ink);
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 5px 16px rgba(76, 48, 29, .045);
+    transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.custom-choice:hover {
+    transform: translateY(-2px);
+    border-color: rgba(169, 103, 61, .65);
+    box-shadow: 0 9px 22px rgba(76, 48, 29, .1);
+}
+
+.custom-choice.is-selected {
+    border-color: #a9673d;
+    background: linear-gradient(145deg, #f1dfca, #fff7ec);
+    box-shadow: 0 8px 20px rgba(169, 103, 61, .16);
+}
+
+.custom-choice-icon {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--cake-caramel);
+    font-size: 21px;
+}
+
+.custom-choice strong,
+.custom-choice small {
+    display: block;
+}
+
+.custom-choice strong {
+    font-family: "Instrument Serif", "Playfair Display", serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.custom-choice small {
+    margin-top: 5px;
+    color: #78685b;
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+.custom-choice-group {
+    min-width: 0;
+    margin: 0 0 20px;
+    padding: 16px 16px 18px;
+    border: 1px solid rgba(169, 103, 61, .18);
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(246, 235, 221, .72), rgba(255, 253, 249, .92));
+}
+
+.custom-choice-group > legend {
+    padding: 0 7px 0 0;
+    margin-bottom: 10px;
+    color: #86542f;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.custom-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.custom-chip {
+    min-height: 38px;
+    padding: 8px 13px;
+    border: 1px solid rgba(36, 23, 17, .13);
+    border-radius: 999px;
+    background: #fffdfa;
+    color: #75665b;
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.custom-chip.is-selected {
+    border-color: #8d5633;
+    background: #8d5633;
+    color: #fff9f1;
+    box-shadow: 0 4px 12px rgba(141, 86, 51, .2);
+}
+
+.custom-chip:hover:not(.is-selected) {
+    border-color: rgba(141, 86, 51, .55);
+    background: #f3e8da;
+    color: #6d472b;
+}
+
+.custom-field-error {
+    min-height: 16px;
+    margin: 5px 0 0;
+    color: #a63d30;
+    font-size: 11px;
+}
+
+.custom-order-summary {
+    display: grid;
+    gap: 0;
+    margin: 18px 0 16px;
+    padding: 8px 18px;
+    border: 1px solid rgba(36, 23, 17, .1);
+    border-radius: 14px;
+    background: #fffdfa;
+}
+
+.custom-summary-row {
+    display: grid;
+    grid-template-columns: minmax(120px, .7fr) minmax(0, 1.3fr);
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(36, 23, 17, .08);
+}
+
+.custom-summary-row:last-child {
+    border-bottom: 0;
+}
+
+.custom-summary-label {
+    color: #897a6d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.custom-summary-value {
+    overflow-wrap: anywhere;
+    color: var(--cake-ink);
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: right;
+}
+
+.custom-order-legal {
+    margin: 0 0 18px;
+    color: #75665b;
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+.custom-order-submit {
+    display: inline-flex;
+    width: 100%;
+    min-height: 54px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border: 1px solid var(--cake-ink);
+    border-radius: 13px;
+    background: var(--cake-ink);
+    color: var(--cake-cream);
+    font-family: "Instrument Serif", "Playfair Display", serif;
+    font-size: 19px;
+    font-style: italic;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.custom-order-submit:hover {
+    transform: translateY(-1px);
+    background: #3a251c;
+    box-shadow: 0 8px 20px rgba(36, 23, 17, .16);
+}
+
+.custom-order-submit:disabled {
+    cursor: wait;
+    opacity: .65;
+    transform: none;
+}
+
+.custom-order-success {
+    padding: clamp(36px, 7vw, 72px) 24px;
+    border: 1px solid rgba(36, 23, 17, .1);
+    border-radius: 18px;
+    background: #fffdfa;
+    text-align: center;
+}
+
+.custom-order-success[hidden] {
+    display: none;
+}
+
+.custom-order-success-mark {
+    display: grid;
+    width: 70px;
+    height: 70px;
+    place-items: center;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #efe1d0;
+    color: #6e4a2d;
+    font-size: 27px;
+}
+
+.custom-order-success h2 {
+    margin: 0;
+    color: var(--cake-ink);
+    font-family: "Instrument Serif", "Playfair Display", serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 400;
+}
+
+.custom-order-success p {
+    max-width: 520px;
+    margin: 12px auto 0;
+    color: #75665b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.custom-cake-order .toast {
+    max-width: calc(100vw - 32px);
+    white-space: normal;
+    text-align: center;
+}
+
+@media (max-width: 1000px) {
+    .custom-cake-hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 700px;
+        gap: 12px;
+    }
+
+    .custom-cake-hero-details {
+        padding: 16px 0 0;
+        border-top: 1px solid rgba(169, 103, 61, .2);
+        border-left: 0;
+    }
+
+    .custom-cake-hero-main h1 {
+        font-size: clamp(42px, 6vw, 54px);
+    }
+
+    .cake-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cake-page .vienna-header {
+        height: auto;
+        min-height: 108px;
+        padding: 0 22px;
+        flex-wrap: wrap;
+        align-content: center;
+    }
+
+    .cake-page .vienna-nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(16px, 4vw, 25px);
+        margin: 0;
+        padding: 5px 0 7px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+
+    .cake-page .vienna-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .cake-page .vienna-brand-mark,
+    .cake-page .vienna-header.is-fixed .vienna-brand-mark {
+        width: 58px;
+    }
+
+}
+
+@media (max-width: 640px) {
+    .cake-page .vienna-header {
+        height: auto;
+        min-height: 108px;
+        padding: 0 16px;
+    }
+
+    .cake-page .vienna-brand-mark,
+    .cake-page .vienna-header.is-fixed .vienna-brand-mark {
+        width: 50px;
+    }
+
+    .cake-cart-trigger {
+        min-height: 40px;
+        gap: 6px;
+        padding: 0 11px;
+        font-size: 11px;
+    }
+
+    .cake-cart-count {
+        min-width: 20px;
+        height: 20px;
+    }
+
+    .cake-catalog-hero {
+        min-height: 0;
+        display: block;
+        padding: 54px 24px 30px;
+    }
+
+    .cake-catalog-hero h1 {
+        font-size: clamp(45px, 13vw, 66px);
+    }
+
+    .cake-catalog-hero-copy > p:not(.cake-kicker) {
+        margin-top: 17px;
+        font-size: 13px;
+    }
+
+    .cake-pickup-note {
+        margin-top: 37px;
+        font-size: 11px;
+    }
+
+    .cake-selection {
+        padding: 54px 18px 64px;
+    }
+
+    .cake-section-heading {
+        display: block;
+        margin-bottom: 24px;
+    }
+
+    .cake-section-heading h2 {
+        font-size: 42px;
+    }
+
+    .cake-section-heading > p {
+        margin-top: 12px;
+        font-size: 12px;
+    }
+
+    .cake-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .cake-card-image {
+        aspect-ratio: 1.23;
+    }
+
+    .cake-card-body {
+        padding: 16px 17px 18px;
+    }
+
+    .cake-card-title-row {
+        min-height: auto;
+    }
+
+    .cake-card-title-row h3 {
+        font-size: 25px;
+    }
+
+    .cake-card-description {
+        min-height: 0;
+        margin-top: 8px;
+    }
+
+    .custom-cake-prompt {
+        display: block;
+        margin: 0 18px 60px;
+        padding: 26px 22px;
+    }
+
+    .custom-cake-prompt h2 {
+        font-size: 38px;
+    }
+
+    .custom-cake-link {
+        margin-top: 20px;
+    }
+
+    .cake-modal {
+        inset: auto 0 0;
+        width: 100%;
+        max-width: none;
+        max-height: 88vh;
+        margin: 0;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .cake-modal-content {
+        padding: 28px 21px calc(22px + env(safe-area-inset-bottom));
+    }
+
+    .cake-modal h2 {
+        font-size: 36px;
+    }
+
+    .cake-cart-line-name {
+        font-size: 19px;
+    }
+
+    .custom-order-back {
+        margin-bottom: 18px;
+    }
+
+    .custom-cake-order {
+        padding: 4px 0 12px;
+    }
+
+    .custom-order-progress {
+        padding: 13px 12px 12px;
+    }
+
+    .custom-progress-list {
+        gap: 5px;
+    }
+
+    .custom-progress-list a {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        font-size: 9px;
+    }
+
+    .custom-progress-number {
+        width: 23px;
+        height: 23px;
+    }
+
+    .custom-order-form {
+        gap: 13px;
+    }
+
+    .custom-order-section {
+        padding: 22px 17px;
+        border-radius: 15px;
+    }
+
+    .custom-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .custom-choice-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .custom-choice {
+        min-height: 102px;
+    }
+
+    .cake-order-view .custom-cake-hero {
+        margin-bottom: 24px;
+        padding-top: 46px;
+    }
+
+    .custom-cake-hero .custom-order-back {
+        left: 0;
+    }
+
+    .custom-cake-hero-grid {
+        gap: 12px;
+    }
+
+    .custom-cake-hero-main h1 {
+        font-size: clamp(40px, 9vw, 48px);
+    }
+
+    .cake-order-view .custom-cake-hero .hero-pills {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 7px;
+        margin-top: 10px;
+    }
+
+    .cake-order-view .custom-cake-hero .pill {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .custom-summary-row {
+        grid-template-columns: minmax(90px, .7fr) minmax(0, 1.3fr);
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cake-page *,
+    .cake-page *::before,
+    .cake-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

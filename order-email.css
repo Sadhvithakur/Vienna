@@ -1,0 +1,95 @@
+.pickup-order-form {
+    display: grid;
+    gap: 14px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(36, 23, 17, .12);
+}
+
+.pickup-order-form[hidden] {
+    display: none;
+}
+
+.pickup-order-form h3 {
+    margin: 0;
+    font-family: "Instrument Serif", "Playfair Display", serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.pickup-order-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.pickup-order-form label {
+    display: grid;
+    gap: 6px;
+    color: #59483d;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pickup-order-form input,
+.pickup-order-form textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid rgba(36, 23, 17, .18);
+    border-radius: 8px;
+    background: #fffdfa;
+    color: #241711;
+    font: inherit;
+    font-size: 12px;
+}
+
+.pickup-order-form textarea {
+    min-height: 72px;
+    resize: vertical;
+}
+
+.pickup-order-form input:focus-visible,
+.pickup-order-form textarea:focus-visible {
+    outline: 2px solid #bd7d4d;
+    outline-offset: 2px;
+}
+
+.pickup-order-form button[type="submit"] {
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: #241711;
+    color: #fffaf3;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pickup-order-form button[type="submit"]:disabled {
+    cursor: wait;
+    opacity: .65;
+}
+
+.pickup-order-status {
+    margin: 0;
+    color: #5b5148;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.pickup-order-status[data-state="error"] {
+    color: #a33d2b;
+}
+
+.pickup-order-status[data-state="success"] {
+    color: #32623f;
+}
+
+@media (max-width: 520px) {
+    .pickup-order-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

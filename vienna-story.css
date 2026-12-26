@@ -1,0 +1,143 @@
+.vienna-story-page,
+.vienna-story-page * {
+    box-sizing: border-box;
+}
+
+.vienna-story-page {
+    background: #f7f2e8;
+    color: #241711;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.vienna-story-page .vienna-header {
+    position: relative;
+    height: 98px;
+    color: #241711;
+    background: #f7f2e8;
+    border-bottom: 1px solid rgba(36, 23, 17, .12);
+}
+
+.vienna-story-page .vienna-brand-mark {
+    filter: none;
+}
+
+.story-layout {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 56% 44%;
+    align-items: center;
+}
+
+.story-layout > * {
+    min-width: 0;
+}
+
+.story-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 72px 6vw 68px 8.5vw;
+}
+
+.story-kicker {
+    margin: 0 0 24px;
+    font-family: "Manrope", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+.story-copy h1 {
+    margin: 0 0 38px;
+    font-family: "Instrument Serif", serif;
+    font-size: clamp(52px, 5vw, 76px);
+    line-height: .88;
+    letter-spacing: -.045em;
+    font-weight: 400;
+}
+
+.story-copy h1 em {
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.story-text {
+    max-width: 620px;
+}
+
+.story-text p {
+    margin: 0 0 15px;
+    color: #66594f;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.story-text .story-signoff {
+    margin-top: 24px;
+    color: #241711;
+    font-family: "Instrument Serif", serif;
+    font-size: 20px;
+    line-height: 1.35;
+}
+
+.story-video {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 48px 42px;
+    background: #f7f2e8;
+}
+
+.story-video video {
+    width: min(100%, 400px);
+    height: auto;
+    max-height: min(72vh, 640px);
+    aspect-ratio: 3 / 4;
+    display: block;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 24px 64px rgba(48, 31, 21, .18);
+}
+
+@media (max-width: 900px) {
+    .vienna-story-page .vienna-header {
+        height: auto;
+        min-height: 108px;
+    }
+
+    .story-layout {
+        min-height: 0;
+        grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+
+    .story-copy {
+        padding: 72px 24px 64px;
+    }
+
+    .story-copy h1 {
+        font-size: 58px;
+        margin-bottom: 30px;
+    }
+
+    .story-copy h1 em {
+        white-space: normal;
+    }
+
+    .story-text p {
+        font-size: 13.5px;
+    }
+
+    .story-video {
+        padding: 28px 24px 48px;
+    }
+
+    .story-video video {
+        width: min(100%, 400px);
+        max-height: 72vh;
+    }
+}

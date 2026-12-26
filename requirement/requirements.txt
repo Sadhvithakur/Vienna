@@ -1,0 +1,8 @@
+# This project is a static HTML/CSS/JavaScript website.
+# It does not have any Python package dependencies.
+#
+# Before running the project, also install the Node.js dependencies:
+# npm install
+#
+# Setup commands:
+# python -m http.server 5500

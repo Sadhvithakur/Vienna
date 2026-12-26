@@ -1,0 +1,83 @@
+VIENNA EMAILJS TEMPLATES
+========================
+
+Create these TWO templates in EmailJS. For both templates:
+
+- To Email: earthybrewjourney@email.com
+- From Name: Vienna Bakehouse & Kitchen
+- Use the Reply-To shown below.
+- Paste the matching Subject and Content below.
+
+After creating both templates, the website must be configured with their
+EmailJS Template IDs. Creating templates in the dashboard alone does not route
+the forms to them.
+
+
+1. EVENTS ENQUIRY
+-----------------
+
+Reply-To:
+{{email}}
+
+Subject:
+New Event Enquiry — {{eventType}}
+
+Content:
+
+NEW EVENT ENQUIRY
+
+Name: {{fullName}}
+Phone: {{phone}}
+Email: {{email}}
+
+Event type: {{eventType}}
+Number of guests: {{guestCount}}
+Event date: {{eventDate}}
+Event time: {{eventTime}}
+
+Additional details:
+{{message}}
+
+
+2. ALL CAKE, COFFEE & KITCHEN ORDERS
+------------------------------------
+
+Use this one template for custom cake requests, regular cake orders, coffee
+orders, and kitchen orders.
+
+Reply-To:
+{{customer_email}}
+
+Subject:
+New Website Order — {{order_type}}
+
+Content:
+
+NEW VIENNA ORDER
+
+Order type: {{order_type}}
+Customer: {{customer_name}}
+Phone: {{customer_phone}}
+Email: {{customer_email}}
+
+Order details (custom cake specifications, or product items, total, and notes):
+{{message}}
+
+
+WHAT THE ORDER DETAILS INCLUDE
+==============================
+
+- Custom cake: occasion, pickup date, size, flavour, frosting, dietary
+  requirements, cake message, and design notes.
+- Regular cake, coffee, and kitchen: item list, options, customer, phone,
+  email, total, and customer notes.
+
+TEMPLATE ID NOTES
+=================
+
+Set VITE_EMAILJS_TEMPLATE_ID_1 to the Events template ID and
+VITE_EMAILJS_TEMPLATE_ID_2 to the shared Cake, Coffee & Kitchen Orders
+template ID in .env.local and in Vercel's build environment.
+
+The website's configured recipient is earthybrewjourney@email.com. Keep the
+To Email field set to that address on both templates, or use {{to_email}}.

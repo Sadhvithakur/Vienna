@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>Cakes — Vienna Bakehouse & Kitchen</title>
+    <meta name="description"
+        content="Explore handcrafted cakes from Vienna Bakehouse & Kitchen. Choose a cake and size, or create a completely custom cake.">
+    <meta name="keywords" content="cakes, cheesecake, plum cake, custom cakes, Vienna Bakehouse, Koramangala">
+    <link rel="icon" type="image/png" href="/media/logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/vienna-premium.css">
+
+    <style>
+        /* Custom Cake Order Page Specific Styles */
+        :root {
+            --brown-deep: #2a1f1a;
+            --brown-dark: #3d2e28;
+            --brown-mid: #5c4a42;
+            --brown-warm: #8b6343;
+            --gold: #c9a87c;
+            --gold-light: #e8c98c;
+            --cream: #fdf8f3;
+            --cream-mid: #f5ede3;
+            --cream-dark: #ede0d0;
+        }
+
+        .cake-order-section {
+            background: linear-gradient(135deg, #fdf8f3 0%, #f5ede3 100%);
+            padding: 4rem 0;
+            min-height: 100vh;
+        }
+
+        .cake-hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            margin-top: 2rem;
+        }
+
+        .cake-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            color: var(--brown-deep);
+            margin-bottom: 1rem;
+        }
+
+        .cake-hero em {
+            font-style: italic;
+            color: var(--brown-warm);
+        }
+
+        .cake-hero p {
+            font-size: 1.2rem;
+            color: #7a6050;
+            margin-bottom: 2rem;
+        }
+
+        .hero-pills {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: var(--brown-warm);
+            background: rgba(201, 168, 124, 0.12);
+            border: 1px solid rgba(201, 168, 124, 0.35);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+        }
+
+        .canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .o1 {
+            width: 700px;
+            height: 700px;
+            top: -200px;
+            right: -200px;
+            background: radial-gradient(circle, rgba(201, 168, 124, 0.13) 0%, transparent 65%);
+        }
+
+        .o2 {
+            width: 500px;
+            height: 500px;
+            bottom: -150px;
+            left: -150px;
+            background: radial-gradient(circle, rgba(92, 74, 66, 0.09) 0%, transparent 65%);
+        }
+
+        .o3 {
+            width: 350px;
+            height: 350px;
+            top: 50%;
+            left: 40%;
+            background: radial-gradient(circle, rgba(201, 168, 124, 0.07) 0%, transparent 65%);
+        }
+
+        .wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 1.5rem 5rem;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .cake-hero h1 {
+                font-size: 2rem;
+            }
+
+            .cake-hero p {
+                font-size: 1rem;
+            }
+
+            .hero-pills {
+                gap: 10px;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .pill {
+                font-size: 0.9rem;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/cake-catalog.css">
+    <link rel="stylesheet" href="/order-email.css">
+</head>
+
+<body class="cake-page">
+    <!-- Header injected by shared-layout.js -->
+
+    <!-- AMBIENT BACKGROUND -->
+    <div class="canvas">
+        <div class="orb o1"></div>
+        <div class="orb o2"></div>
+        <div class="orb o3"></div>
+    </div>
+
+    <main id="cake-catalog-view" class="cake-catalog-view">
+        <section class="cake-catalog-hero" aria-labelledby="cake-page-title">
+            <div class="cake-catalog-hero-copy">
+                <p class="cake-kicker">Vienna Bakehouse &amp; Kitchen</p>
+                <h1 id="cake-page-title">A little cake<br>for <em>every occasion.</em></h1>
+                <p>Handcrafted favourites from our kitchen. Choose a cake, pick your size, and add it to your cart.</p>
+                <a class="cake-hero-link" href="#cake-selection">Explore the cakes <span aria-hidden="true">↓</span></a>
+            </div>
+            <p class="cake-pickup-note"><span aria-hidden="true">✦</span> Made fresh · Pickup from Koramangala</p>
+        </section>
+
+        <section id="cake-selection" class="cake-selection" aria-labelledby="cake-selection-title">
+            <div class="cake-section-heading">
+                <div>
+                    <p class="cake-kicker">From our cake atelier</p>
+                    <h2 id="cake-selection-title">Choose your <em>favourite.</em></h2>
+                </div>
+                <p>Tap the plus on a cake to choose a size and see its price.</p>
+            </div>
+
+            <div id="cake-grid" class="cake-grid"></div>
+            <noscript>
+                <p class="cake-noscript">Please enable JavaScript to browse cake sizes and add cakes to your cart.</p>
+            </noscript>
+        </section>
+
+        <section class="custom-cake-prompt" aria-labelledby="custom-cake-title">
+            <div>
+                <p class="cake-kicker">Something more personal?</p>
+                <h2 id="custom-cake-title">Make it <em>completely yours.</em></h2>
+                <p>Fill in a few details for a one-of-a-kind cake using our custom order form.</p>
+            </div>
+            <a class="custom-cake-link" href="/cakes.html?custom=1">Customize a cake <svg class="vienna-arrow" aria-hidden="true" focusable="false" viewBox="0 0 12 12"><path d="M3 9 9 3M5 3h4v4"/></svg></a>
+        </section>
+    </main>
+
+    <section id="custom-order-view" class="cake-order-view" hidden aria-labelledby="custom-order-title">
+        <div class="cake-order-section">
+            <div class="wrap">
+                <div class="cake-hero custom-cake-hero">
+                    <a class="custom-order-back" href="/cakes.html#cake-selection">
+                        <i class="ti ti-arrow-left" aria-hidden="true"></i> Back to cake selection
+                    </a>
+                    <div class="custom-cake-hero-grid">
+                        <div class="custom-cake-hero-main">
+                            <p class="cake-kicker">Vienna Bakehouse &amp; Kitchen</p>
+                            <h1 id="custom-order-title">A cake made<br>just for <em>you.</em></h1>
+                        </div>
+                        <div class="custom-cake-hero-details">
+                            <p>Handcrafted with love. Designed to your vision.</p>
+                            <div class="hero-pills">
+                                <span class="pill"><i class="ti ti-clock"></i> Order 5+ days ahead</span>
+                                <span class="pill"><i class="ti ti-map-pin"></i> Pickup only · No delivery</span>
+                                <span class="pill"><i class="ti ti-heart"></i> Made fresh to order</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="cake-order-form-container">
+                    <!-- The existing custom cake questionnaire is loaded here. -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <dialog id="cake-size-dialog" class="cake-modal cake-size-dialog" aria-labelledby="cake-size-title">
+        <div class="cake-modal-content">
+            <button class="cake-modal-close" type="button" data-close-size aria-label="Close size selection">×</button>
+            <p class="cake-kicker">Choose a size</p>
+            <h2 id="cake-size-title"></h2>
+            <p class="cake-modal-hint">Select a size to add it to your cart.</p>
+            <div id="cake-size-options" class="cake-size-options"></div>
+        </div>
+    </dialog>
+
+    <dialog id="cake-cart-dialog" class="cake-modal cake-cart-dialog" aria-labelledby="cake-cart-title">
+        <div class="cake-modal-content">
+            <button class="cake-modal-close" type="button" data-close-cart aria-label="Close cart">×</button>
+            <p class="cake-kicker">Your selection</p>
+            <h2 id="cake-cart-title">Cake <em>cart.</em></h2>
+            <div id="cake-cart-items" class="cake-cart-items"></div>
+            <p id="cake-cart-empty" class="cake-cart-empty">Your cart is empty. Choose a cake to get started.</p>
+            <div class="cake-cart-total">
+                <span>Subtotal</span>
+                <strong id="cake-cart-total">₹0</strong>
+            </div>
+            <p id="cake-order-status" class="pickup-order-status" role="status" aria-live="polite"></p>
+            <form id="cake-order-form" class="pickup-order-form" hidden>
+                <h3>Send this order</h3>
+                <div class="pickup-order-fields">
+                    <label>Your name
+                        <input type="text" name="customer_name" autocomplete="name" required>
+                    </label>
+                    <label>Phone number
+                        <input type="tel" name="customer_phone" autocomplete="tel" required>
+                    </label>
+                    <label>Email address
+                        <input type="email" name="customer_email" autocomplete="email" required>
+                    </label>
+                    <label>Notes (optional)
+                        <input type="text" name="customer_notes" maxlength="300">
+                    </label>
+                </div>
+                <button type="submit">Send cake request</button>
+            </form>
+            <div class="cake-cart-actions">
+                <button id="cake-cart-clear" class="cake-cart-clear" type="button" hidden>Clear cart</button>
+                <button class="cake-cart-done" type="button" data-close-cart>Continue browsing</button>
+            </div>
+        </div>
+    </dialog>
+
+    <div id="cake-toast" class="cake-toast" role="status" aria-live="polite"></div>
+
+    <!-- Footer injected by shared-layout.js -->
+
+    <!-- EmailJS Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+
+    <!-- Shared Layout System -->
+    <script src="/shared-layout.js"></script>
+
+    <!-- Configuration -->
+    <script type="module" src="/config.js"></script>
+    <script src="/emailjs-client.js"></script>
+
+    <!-- Cake Order Form Script -->
+    <script src="/cake-order-form.js"></script>
+    <script src="/cake-catalog.js"></script>
+    <script src="/mobile-enhancements.js"></script>
+    <script src="/media-optimization.js"></script>
+</body>
+
+</html>

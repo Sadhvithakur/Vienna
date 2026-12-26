@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>Gatherings & Events | Vienna Bakehouse & Kitchen</title>
+    <meta name="description"
+        content="Bring your people together at Vienna Bakehouse & Kitchen. Plan a birthday, private gathering, celebration, or corporate event in Koramangala.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://viennabakehouse.com/events">
+    <meta name="theme-color" content="#5c4a42">
+    <link rel="icon" type="image/png" href="/media/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/vienna-premium.css">
+    <link rel="stylesheet" href="/events-page.css">
+</head>
+
+<body class="events-redesign">
+    <main class="events-page" id="events">
+        <section class="event-hero" aria-labelledby="event-hero-title">
+            <img class="event-hero-image" src="/media/7.jpeg" alt="A warm, welcoming gathering at Vienna Bakehouse & Kitchen">
+            <div class="event-hero-shade" aria-hidden="true"></div>
+            <div class="event-hero-copy">
+                <p class="event-eyebrow">GATHERINGS &amp; EVENTS · KORAMANGALA</p>
+                <h1 id="event-hero-title">Bring your people.<br><em>We'll set the table.</em></h1>
+            </div>
+            <a class="event-hero-scroll" href="#event-details" aria-label="Scroll to event details"><span>Discover</span><i></i></a>
+        </section>
+
+        <section class="event-intro" id="event-details" aria-labelledby="event-intro-title">
+            <div>
+                <p class="event-eyebrow event-eyebrow--dark">A PLACE TO COME TOGETHER</p>
+                <h2 id="event-intro-title">Make room for<br><em>the good moments.</em></h2>
+            </div>
+            <div class="event-intro-copy">
+                <p>From thoughtful team gatherings to birthdays and get-togethers, make Vienna the setting for something worth celebrating.</p>
+                <p>Settle in with freshly baked pastries, artisanal desserts, and specialty coffee. Tell us what you have in mind and our team will help shape the details.</p>
+            </div>
+        </section>
+
+        <section class="event-enquiry-section" id="event-enquiry" aria-labelledby="event-enquiry-title">
+            <div class="event-enquiry-layout">
+                <aside class="event-enquiry-aside">
+                    <p class="event-eyebrow event-eyebrow--dark">LET'S MAKE A PLAN</p>
+                    <h2>Gather well.<br><em>Remember it.</em></h2>
+                    <p class="event-aside-copy">A little about your occasion is all we need to get started. Share the details and we'll be in touch to plan the rest together.</p>
+
+                    <div class="event-occasion-list" aria-label="Occasions we host">
+                        <div><span aria-hidden="true">01</span><p>Birthdays &amp; celebrations</p></div>
+                        <div><span aria-hidden="true">02</span><p>Private gatherings</p></div>
+                        <div><span aria-hidden="true">03</span><p>Corporate events</p></div>
+                        <div><span aria-hidden="true">04</span><p>Something of your own</p></div>
+                    </div>
+
+                    <div class="event-notice">
+                        <span class="event-notice-mark" aria-hidden="true">i</span>
+                        <p><strong>A note on timing</strong><br>Please send your enquiry at least 7 days before your preferred date.</p>
+                    </div>
+                </aside>
+
+                <div class="event-form-card">
+                    <div class="event-form-heading">
+                        <p class="event-eyebrow event-eyebrow--dark">YOUR OCCASION, YOUR WAY</p>
+                        <h2 id="event-enquiry-title">Tell us what you're planning.</h2>
+                        <p>Complete the details below and our team will follow up within 24 hours.</p>
+                    </div>
+                    <form class="event-booking-form" id="eventBookingForm">
+                        <div class="event-form-grid">
+                            <div class="event-field">
+                                <label for="fullName">Your name <span aria-hidden="true">*</span></label>
+                                <input type="text" id="fullName" name="fullName" autocomplete="name" placeholder="e.g. Alex Morgan" required>
+                            </div>
+                            <div class="event-field">
+                                <label for="phone">Phone number <span aria-hidden="true">*</span></label>
+                                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+91 90000 00000" required>
+                            </div>
+                            <div class="event-field">
+                                <label for="email">Email address <span aria-hidden="true">*</span></label>
+                                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+                            </div>
+                            <div class="event-field">
+                                <label for="eventType">What are you celebrating? <span aria-hidden="true">*</span></label>
+                                <select id="eventType" name="eventType" required>
+                                    <option value="" selected disabled>Choose an occasion</option>
+                                    <option value="corporate">Corporate event</option>
+                                    <option value="birthday">Birthday party</option>
+                                    <option value="private">Private gathering</option>
+                                    <option value="celebration">Special celebration</option>
+                                    <option value="other">Something else</option>
+                                </select>
+                            </div>
+                            <div class="event-field">
+                                <label for="guestCount">Approximate guest count <span aria-hidden="true">*</span></label>
+                                <input type="number" id="guestCount" name="guestCount" min="1" inputmode="numeric" placeholder="e.g. 25" required>
+                            </div>
+                            <div class="event-field">
+                                <label for="eventDate">Preferred date <span aria-hidden="true">*</span></label>
+                                <input type="date" id="eventDate" name="eventDate" aria-describedby="event-date-note" required>
+                                <small id="event-date-note">Please enquire at least 7 days ahead.</small>
+                            </div>
+                            <div class="event-field">
+                                <label for="eventTime">Preferred time <span aria-hidden="true">*</span></label>
+                                <input type="time" id="eventTime" name="eventTime" required>
+                            </div>
+                            <div class="event-field event-field--full">
+                                <label for="message">Anything else we should know? <span class="event-optional">(optional)</span></label>
+                                <textarea id="message" name="message" rows="4" placeholder="A little about the occasion, menu preferences, or special requests..."></textarea>
+                            </div>
+                        </div>
+                        <button class="event-submit-button" type="submit">Send event enquiry <svg class="vienna-arrow" aria-hidden="true" focusable="false" viewBox="0 0 12 12"><path d="M3 9 9 3M5 3h4v4"/></svg></button>
+                        <p class="event-privacy-note">Sending an enquiry doesn't confirm a booking. Our team will be in touch to discuss availability and details.</p>
+                        <div class="event-success-message" id="successMessage" role="status" aria-live="polite" style="display: none;">
+                            <strong>Your enquiry is on its way.</strong>
+                            <span>Thank you for thinking of Vienna. We'll be in touch within 24 hours.</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+    <script type="module" src="/config.js"></script>
+    <script src="/emailjs-client.js"></script>
+    <script src="/emailjs-integration.js"></script>
+    <script src="/shared-layout.js"></script>
+    <script src="/media-optimization.js"></script>
+</body>
+
+</html>

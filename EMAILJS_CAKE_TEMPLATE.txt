@@ -1,0 +1,90 @@
+================================================================================
+EMAILJS CAKE ORDER TEMPLATE
+For: the shared order template configured by VITE_EMAILJS_TEMPLATE_ID_2
+================================================================================
+
+COPY AND PASTE THIS INTO YOUR EMAILJS TEMPLATE EDITOR:
+
+================================================================================
+
+🎂 VIENNA BAKEHOUSE & KITCHEN - CAKE ORDER
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 CUSTOMER DETAILS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Name: {{customer_name}}
+Phone: {{customer_phone}}
+Email: {{customer_email}}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📅 ORDER DETAILS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Occasion: {{occasion}}
+Pickup Date: {{pickup_date}}
+Pickup Time: {{pickup_time}}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🍰 CAKE SPECIFICATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Size: {{cake_size}}
+Flavour: {{flavour}}
+Frosting: {{frosting}}
+Dietary Requirements: {{dietary}}
+
+Full order details:
+{{order_details}}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✍️  CAKE MESSAGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+{{cake_message}}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎨 DESIGN NOTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+{{design_notes}}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Thank you for choosing Vienna Bakehouse & Kitchen!
+We'll confirm your order soon.
+
+Contact us: +91 9741616814
+Email: info@viennabakehouse.com
+
+================================================================================
+
+STEPS TO ADD THIS TO EMAILJS:
+
+1. Go to https://dashboard.emailjs.com
+2. Click "Email Templates"
+3. Open the shared Cake, Coffee & Kitchen Orders template (template 2).
+4. Click "Edit"
+5. Set the template's "To Email" field to earthybrewjourney@email.com or use {{to_email}}.
+6. In the "Content" field, paste the above template text
+7. Make sure these variables are used (exactly as shown with {{}}):
+   - {{to_email}}
+   - {{customer_name}}
+   - {{customer_phone}}
+   - {{customer_email}}
+   - {{occasion}}
+   - {{pickup_date}}
+   - {{pickup_time}}
+   - {{cake_size}}
+   - {{flavour}}
+   - {{frosting}}
+   - {{dietary}}
+   - {{order_details}}
+   - {{cake_message}}
+   - {{design_notes}}
+8. Click "Save"
+9. Test by sending an order from the website. Use the exact variable names above; the website also sends common name, phone, and email aliases for older templates.
+
+The website sends these variables from its custom cake order form. Update the EmailJS dashboard template with the matching variables above; this local text file does not change the dashboard template.
+
+================================================================================
