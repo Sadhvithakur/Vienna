@@ -36,7 +36,7 @@
 
 .cake-page .vienna-brand-mark,
 .cake-page .vienna-header.is-fixed .vienna-brand-mark {
-    width: 66px;
+    width: 72px;
     filter: none;
 }
 
@@ -51,7 +51,7 @@
     position: relative;
     padding: 12px 0;
     color: inherit;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 600;
     letter-spacing: .01em;
     transition: color .2s ease;
@@ -1401,6 +1401,10 @@
 
     .cake-page .vienna-nav::-webkit-scrollbar {
         display: none;
+    }
+
+    .cake-page .vienna-nav a {
+        font-size: 14px;
     }
 
     .cake-page .vienna-brand-mark,

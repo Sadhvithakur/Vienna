@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Local preview only (e.g. VS Code Live Server): forwards /cakes/custom-cake to /cakes.html?custom=1.
+         Not part of the build; on Vercel, /cakes/custom-cake is served by vercel.json. -->
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url=/cakes.html?custom=1">
+    <script>window.location.replace('/cakes.html?custom=1' + window.location.hash);</script>
+    <title>Redirecting…</title>
+</head>
+<body><a href="/cakes.html?custom=1">Continue</a></body>
+</html>

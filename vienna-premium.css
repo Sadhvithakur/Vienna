@@ -22,7 +22,7 @@ body.home-redesign { background:var(--ivory); color:var(--espresso); font-family
 .vienna-header { position:absolute; z-index:1000; top:0; left:0; width:100%; height:98px; display:flex; align-items:center; justify-content:space-between; padding:0 4.5vw; color:white; }
 .vienna-header.is-fixed { position:fixed; height:72px; color:var(--espresso); background:rgba(251,248,242,.94); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); animation:headerIn .45s ease; }@keyframes headerIn{from{transform:translateY(-100%)}to{transform:none}}
 .vienna-brand-mark { width:78px; height:auto; filter:brightness(0) invert(1); }.vienna-header.is-fixed .vienna-brand-mark { filter:none; }
-.vienna-nav { display:flex; gap:30px; margin-left:auto; }.vienna-nav a { color:inherit; text-decoration:none; font-size:12px; }
+.vienna-nav { display:flex; align-items:center; gap:clamp(24px,2.8vw,40px); margin-left:auto; }.vienna-nav a { color:inherit; text-decoration:none; font-size:15px; font-weight:500; letter-spacing:.02em; padding:8px 0; }
 .vienna-hero { position:relative; height:100svh; min-height:650px; overflow:hidden; color:white; background:var(--espresso); }.hero-media { position:absolute; inset:0; width:100%; height:115%; object-fit:cover; object-position:center 52%; }.hero-shade { position:absolute; inset:0; background:linear-gradient(90deg,rgba(20,12,8,.72) 0%,rgba(20,12,8,.15) 62%,rgba(20,12,8,.22) 100%),linear-gradient(0deg,rgba(20,12,8,.28),transparent 45%); }
 .hero-copy { position:absolute; left:8.5vw; bottom:9vh; max-width:760px; }.hero-copy h1 { font-size:clamp(54px,5.3vw,78px); line-height:.96; margin:0 0 34px; }.hero-copy h1 span,.hero-copy h1 em { display:block; white-space:nowrap; }.hero-copy h1 em { margin-left:0; }.hero-scroll { position:absolute; right:4.5vw; bottom:38px; color:white; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:12px; font-size:10px; letter-spacing:.18em; text-transform:uppercase; }.hero-scroll i { height:64px; width:1px; background:rgba(255,255,255,.5); position:relative; }.hero-scroll i:after { content:""; position:absolute; width:1px; height:22px; background:white; top:0; animation:scrollLine 1.8s infinite; }@keyframes scrollLine{to{top:42px}}
 .hero-brand { margin:0 0 20px; font-family:"Manrope",sans-serif; font-size:11px; line-height:1.4; font-weight:600; letter-spacing:.18em; text-transform:uppercase; }
@@ -75,7 +75,7 @@ body.home-redesign { background:var(--ivory); color:var(--espresso); font-family
     .vienna-brand{order:1}.vienna-brand-mark{width:64px}
     .vienna-nav{display:flex;order:3;flex:0 0 100%;gap:clamp(16px,4vw,25px);margin:0;padding:5px 0 7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
     .vienna-nav::-webkit-scrollbar{display:none}
-    .vienna-nav a{flex:0 0 auto;white-space:nowrap}
+    .vienna-nav a{flex:0 0 auto;white-space:nowrap;font-size:14px}
     .vienna-header>.vienna-nav~.cake-cart-trigger,.vienna-header>.vienna-nav~.coffee-cart-trigger,.vienna-header>.vienna-nav~.bakes-cart-trigger,.vienna-header>.vienna-nav~.kitchen-cart-trigger{order:2;min-height:36px;margin:0 0 0 auto;padding:0 8px 0 12px;font-size:10px}
 }
 @media (max-width:900px){

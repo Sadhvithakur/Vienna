@@ -6,6 +6,33 @@
  * ensuring consistent design and easy maintenance.
  */
 
+// ==================== CLEAN ADDRESS BAR ====================
+// If a page was opened by its file name (e.g. /cakes.html — which happens on
+// local preview servers like VS Code Live Server), show the clean URL
+// (/cakes) in the address bar instead, without reloading. Vercel already
+// serves clean URLs, so there this does nothing.
+(() => {
+    const { pathname, search, hash } = window.location;
+    const params = new URLSearchParams(search);
+    let cleanPath = null;
+
+    if (pathname === '/index.html') {
+        cleanPath = '/';
+    } else if (pathname === '/cakes.html' && params.get('custom') === '1') {
+        cleanPath = '/cakes/custom-cake';
+        params.delete('custom');
+    } else if (/^\/[a-z-]+\.html$/.test(pathname) && pathname !== '/404.html') {
+        cleanPath = pathname.slice(0, -'.html'.length);
+    } else if (pathname.length > 1 && pathname.endsWith('/')) {
+        cleanPath = pathname.replace(/\/+$/, '');
+    }
+
+    if (cleanPath && cleanPath !== pathname) {
+        const query = params.toString();
+        window.history.replaceState(window.history.state, '', cleanPath + (query ? `?${query}` : '') + hash);
+    }
+})();
+
 // Create header HTML template
 function createHeader() {
     return `
@@ -331,3 +358,4 @@ document.addEventListener('DOMContentLoaded', () => {
     injectHeader();
     injectFooter();
 });
+
