@@ -153,7 +153,7 @@ function initializeCakeCatalog() {
 
     renderProductCards(productGrid);
     const cartTrigger = createCartTrigger();
-    window.viennaEmail.bindOrderForm(orderForm, orderStatus, () => ({
+    window.viennaWhatsApp.bindOrderForm(orderForm, orderStatus, () => ({
         category: 'Cake',
         items: cart.map((item) => {
             const product = cakeProductById.get(item.productId);

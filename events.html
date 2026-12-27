@@ -70,7 +70,7 @@
                     <div class="event-form-heading">
                         <p class="event-eyebrow event-eyebrow--dark">YOUR OCCASION, YOUR WAY</p>
                         <h2 id="event-enquiry-title">Tell us what you're planning.</h2>
-                        <p>Complete the details below and our team will follow up within 24 hours.</p>
+                        <p>Complete the details below and send them to us on WhatsApp. Our team will follow up within 24 hours.</p>
                     </div>
                     <form class="event-booking-form" id="eventBookingForm">
                         <div class="event-form-grid">
@@ -115,11 +115,11 @@
                                 <textarea id="message" name="message" rows="4" placeholder="A little about the occasion, menu preferences, or special requests..."></textarea>
                             </div>
                         </div>
-                        <button class="event-submit-button" type="submit">Send event enquiry <svg class="vienna-arrow" aria-hidden="true" focusable="false" viewBox="0 0 12 12"><path d="M3 9 9 3M5 3h4v4"/></svg></button>
-                        <p class="event-privacy-note">Sending an enquiry doesn't confirm a booking. Our team will be in touch to discuss availability and details.</p>
+                        <button class="event-submit-button" type="submit">Send enquiry on WhatsApp <svg class="vienna-arrow" aria-hidden="true" focusable="false" viewBox="0 0 12 12"><path d="M3 9 9 3M5 3h4v4"/></svg></button>
+                        <p class="event-privacy-note">This opens WhatsApp with your details filled in — just tap send. Sending an enquiry doesn't confirm a booking. Our team will be in touch to discuss availability and details.</p>
                         <div class="event-success-message" id="successMessage" role="status" aria-live="polite" style="display: none;">
-                            <strong>Your enquiry is on its way.</strong>
-                            <span>Thank you for thinking of Vienna. We'll be in touch within 24 hours.</span>
+                            <strong>Opening WhatsApp…</strong>
+                            <span>Tap send in WhatsApp to share your enquiry. Thank you for thinking of Vienna — we'll be in touch within 24 hours.</span>
                         </div>
                     </form>
                 </div>
@@ -127,10 +127,8 @@
         </section>
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
-    <script type="module" src="/config.js"></script>
-    <script src="/emailjs-client.js"></script>
-    <script src="/emailjs-integration.js"></script>
+    <script src="/whatsapp-client.js"></script>
+    <script src="/event-whatsapp.js"></script>
     <script src="/shared-layout.js"></script>
     <script src="/media-optimization.js"></script>
 </body>

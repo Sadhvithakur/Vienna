@@ -39,7 +39,7 @@ Your website has been completely redesigned with a **hybrid architecture** that 
 | `script.js` | Core interactions (smooth scroll, hamburger menu) | ✅ Updated |
 | `style.css` | Responsive styles (mobile-first) | ✅ Updated |
 | `config.js` | Configuration settings | ✅ Existing |
-| `emailjs-integration.js` | Email form handling | ✅ Existing |
+| `event-whatsapp.js` | Email form handling | ✅ Existing |
 | `mobile-enhancements.js` | Mobile optimizations | ✅ Existing |
 
 ---
@@ -152,7 +152,7 @@ vienna/
 ├── script.js
 ├── style.css
 ├── config.js
-├── emailjs-integration.js
+├── event-whatsapp.js
 ├── mobile-enhancements.js
 └── media/
 ```
@@ -287,7 +287,7 @@ Done! System auto-routes.
 ## Security Considerations
 
 1. **Validate Form Input**
-   - Already done in emailjs-integration.js
+   - Already done in event-whatsapp.js
    - Never trust client-side validation alone
 
 2. **Use HTTPS**

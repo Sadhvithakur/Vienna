@@ -24,7 +24,7 @@ vienna/
 ├── script.js                     # Main interactive features
 ├── style.css                     # Responsive styles
 ├── config.js                     # Configuration
-├── emailjs-integration.js        # Email integration
+├── event-whatsapp.js        # Email integration
 ├── mobile-enhancements.js        # Mobile optimizations
 └── media/                        # Images and videos
 ```

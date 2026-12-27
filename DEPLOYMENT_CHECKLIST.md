@@ -111,7 +111,7 @@ vienna/
 ├── script.js               ← Interactive features
 ├── style.css               ← Responsive styles (mobile-first)
 ├── config.js               ← Configuration
-├── emailjs-integration.js  ← Email handling
+├── event-whatsapp.js  ← Email handling
 ├── mobile-enhancements.js  ← Mobile features
 │
 ├── media/                  ← Images, videos

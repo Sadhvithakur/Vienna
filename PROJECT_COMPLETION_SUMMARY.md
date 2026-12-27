@@ -35,7 +35,7 @@ Your website now uses a sophisticated hybrid model combining:
 ### Files Unchanged
 ```
 ✓ config.js                     Configuration settings
-✓ emailjs-integration.js        Email handling
+✓ event-whatsapp.js        Email handling
 ✓ mobile-enhancements.js        Mobile optimizations
 ✓ media/                        All images and videos
 ```
@@ -211,7 +211,7 @@ vienna/
 ├── script.js               ✅
 ├── style.css               ✅
 ├── config.js               ✅
-├── emailjs-integration.js  ✅
+├── event-whatsapp.js  ✅
 ├── mobile-enhancements.js  ✅
 └── media/                  ✅
 ```

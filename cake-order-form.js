@@ -33,7 +33,6 @@ function getFormHTML() {
             </nav>
 
             <form id="custom-cake-order-form" class="custom-order-form" novalidate>
-                <input type="hidden" id="f-reply-to" name="reply_to">
 
                 <section class="custom-order-section" id="contact-section" aria-labelledby="contact-section-title">
                     <div class="custom-order-section-heading">
@@ -193,17 +192,17 @@ function getFormHTML() {
                         <p>Your summary updates as you fill in the details above.</p>
                     </div>
                     <div class="custom-order-summary" id="summary-card" aria-live="polite"></div>
-                    <p class="custom-order-legal">We’ll contact you within 24 hours to confirm the details. A 50% advance is required to lock in your date.</p>
+                    <p class="custom-order-legal">This opens WhatsApp with your request filled in — just tap send. We’ll contact you within 24 hours to confirm the details. A 50% advance is required to lock in your date.</p>
                     <button class="custom-order-submit" id="final-btn" type="submit">
-                        <i class="ti ti-send" aria-hidden="true"></i> Send my cake request
+                        <i class="ti ti-brand-whatsapp" aria-hidden="true"></i> Send my cake request on WhatsApp
                     </button>
                 </section>
             </form>
 
             <div class="custom-order-success" id="success" role="status" aria-live="polite" hidden>
                 <div class="custom-order-success-mark" aria-hidden="true">✓</div>
-                <h2>Your request is on its way.</h2>
-                <p>Thank you. Our team will be in touch within 24 hours to confirm your custom cake details.</p>
+                <h2>Opening WhatsApp…</h2>
+                <p>Tap send in WhatsApp to share your request. Our team will be in touch within 24 hours to confirm your custom cake details.</p>
             </div>
 
             <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -505,34 +504,41 @@ function initializeForm() {
         return true;
     }
 
-    async function submitOrder(event) {
+    function submitOrder(event) {
         event.preventDefault();
         if (!validateForm()) return;
 
-        if (!window.viennaEmail || !window.viennaEmail.isAvailable('order')) {
-            console.error('The email service is unavailable.');
-            showToast('The email service is unavailable. Please contact the bakery directly.');
+        if (!window.viennaWhatsApp) {
+            console.error('The WhatsApp helper is unavailable.');
+            showToast('Something went wrong. Please contact the bakery directly.');
             return;
         }
 
-        document.getElementById('f-reply-to').value = emailInput.value.trim();
-        const originalButtonText = submitButton.innerHTML;
-        submitButton.disabled = true;
-        submitButton.innerHTML = '<i class="ti ti-loader-2" aria-hidden="true"></i> Sending your request…';
+        const lines = [
+            '*New Custom Cake Request – Vienna Bakehouse*',
+            '',
+            `*Name:* ${nameInput.value.trim()}`,
+            `*Phone:* ${phoneInput.value.trim()}`,
+            `*Email:* ${emailInput.value.trim()}`,
+            '',
+            `*Occasion:* ${occasionInput.value}`,
+            `*Pickup date:* ${window.viennaWhatsApp.formatDate(dateInput.value)}`,
+            `*Cake size:* ${sizeInput.value}`,
+            `*Base flavour:* ${flavourInput.value}`,
+            `*Frosting:* ${frostingInput.value || 'No preference'}`,
+            `*Dietary:* ${dietInput.value || 'None'}`
+        ];
+        const cakeMessage = messageInput.value.trim();
+        const designNotes = designInput.value.trim();
+        if (cakeMessage) lines.push(`*Message on cake:* ${cakeMessage}`);
+        if (designNotes) lines.push('', '*Design notes:*', designNotes);
 
-        try {
-            await window.viennaEmail.sendForm(form);
-            form.hidden = true;
-            document.querySelector('.custom-order-progress').hidden = true;
-            successMessage.hidden = false;
-            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        } catch (error) {
-            console.error('EmailJS failed to send the custom cake request.', error);
-            showToast('We could not send your request. Please try again; your details are still on this page.');
-        } finally {
-            submitButton.disabled = false;
-            submitButton.innerHTML = originalButtonText;
-        }
+        window.viennaWhatsApp.open(lines.join('\n'));
+
+        form.hidden = true;
+        document.querySelector('.custom-order-progress').hidden = true;
+        successMessage.hidden = false;
+        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 }
 
