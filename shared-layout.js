@@ -14,10 +14,10 @@ function createHeader() {
                 <img src="/media/logoo.png" alt="" class="vienna-brand-mark">
             </a>
             <nav class="vienna-nav" aria-label="Primary navigation">
-                <a href="/events.html">Events</a>
-                <a href="/bakes.html">Bakery</a>
-                <a href="/cakes.html">Cakes</a>
-                <a href="/about.html">Story</a>
+                <a href="/events">Events</a>
+                <a href="/bakes">Bakery</a>
+                <a href="/cakes">Cakes</a>
+                <a href="/about">Story</a>
             </nav>
         </header>
     `;
@@ -141,7 +141,7 @@ function initializeSmartNavigation() {
             // Special handling for custom cakes link
             if (customCakesLink && (!isHomePage || !sectionExists)) {
                 e.preventDefault();
-                window.location.href = '/cakes.html';
+                window.location.href = '/cakes';
                 return;
             }
 

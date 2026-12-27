@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/cakes",
+      "has": [{ "type": "query", "key": "custom", "value": "1" }],
+      "destination": "/cakes/custom-cake",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    { "source": "/cakes/custom-cake", "destination": "/cakes" }
+  ]
+}

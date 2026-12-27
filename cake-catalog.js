@@ -113,17 +113,24 @@ function initializeCakeCatalog() {
         return;
     }
 
-    const customOrderRequested = new URLSearchParams(window.location.search).get('custom') === '1';
+    // /cakes/custom-cake is the clean URL; ?custom=1 is kept for old links.
+    const path = window.location.pathname.replace(/\/+$/, '');
+    const customOrderRequested = path === '/cakes/custom-cake' ||
+        new URLSearchParams(window.location.search).get('custom') === '1';
     catalogView.hidden = customOrderRequested;
     orderView.hidden = !customOrderRequested;
 
-    const cakePageLink = document.querySelector('.vienna-nav a[href="/cakes.html"]');
+    const cakePageLink = document.querySelector('.vienna-nav a[href="/cakes"]');
     if (cakePageLink) {
         cakePageLink.setAttribute('aria-current', 'page');
     }
 
     if (customOrderRequested) {
-        document.title = 'Custom Cake Order — Vienna Bakehouse & Kitchen';
+        document.title = 'Custom Cake Order | Vienna Bakehouse & Kitchen, Koramangala';
+        setPageMeta(
+            'https://viennabakehouse.com/cakes/custom-cake',
+            'Order a custom cake from Vienna Bakehouse & Kitchen in Koramangala, Bengaluru. Choose your size, flavour, frosting and design, and send your request on WhatsApp.'
+        );
         return;
     }
 
@@ -472,4 +479,13 @@ function readCakeCart(reportError) {
 
 function formatCakePrice(value) {
     return cakeCurrency.format(value);
+}
+
+function setPageMeta(canonicalUrl, description) {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = canonicalUrl;
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = canonicalUrl;
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) metaDescription.content = description;
 }
